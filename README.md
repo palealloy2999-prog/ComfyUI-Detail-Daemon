@@ -8,8 +8,9 @@ Here is a video demo showing Detail Daemon in action, provided by [MuseMachine](
 
 # ComfyUI-Detail-Daemon
 
-A port of muerrilla's [sd-webui-Detail-Daemon](https://github.com/muerrilla/sd-webui-detail-daemon/) as a node for ComfyUI, to adjust sigmas that generally enhance details, and possibly remove unwanted bokeh or background blurring, particularly with Flux models (but also works with SDXL, SD1.5, Qwen, Z-Image, and likely other models). If the values are taken too far it results in an oversharpened and/or HDR effect. There are four nodes here. Multiply Sigmas and Lying Sigma Sampler are also included as alternative methods of generally enhancing details.
+A fork of Jonseed's [ComfyUI-Detail-Daemon](https://github.com/Jonseed/ComfyUI-Detail-Daemon), adding an interactive schedule editor to the original port of muerrilla's [sd-webui-Detail-Daemon](https://github.com/muerrilla/sd-webui-detail-daemon/). Detail Daemon adjusts sigmas to enhance details and can reduce unwanted bokeh or background blurring, particularly with Flux models (but it also works with SDXL, SD1.5, Qwen, Z-Image, and likely other models). Values taken too far can produce an oversharpened or HDR-like effect.
 
+- [**Detail Daemon Sampler GUI**](#detail-daemon-sampler-gui) (sampler and interactive schedule graph in one node)
 - [**Detail Daemon Sampler**](#detail-daemon-sampler)
 - [**Detail Daemon Graph Sigmas**](#detail-daemon-graph-sigmas) (to graph the sigmas adjustment visually)
 - [**Multiply Sigmas**](#multiply-sigmas) (stateless)
@@ -20,6 +21,19 @@ Note that Detail Daemon and Lying Sigma Sampler nodes work by default with custo
 [Example and testing workflows](#example-and-testing-workflows) are also available.
 
 ## Nodes
+
+### Detail Daemon Sampler GUI
+
+Combines the Detail Daemon sampler with a live, interactive schedule graph. Connect both `sampler` and `sigmas`; the node outputs the wrapped sampler followed by the unchanged sigmas.
+
+- Drag the blue start handle to edit `start` and `start_offset`.
+- Drag either purple `E` handle vertically to edit `exponent`; both handles stay synchronized.
+- Drag the yellow peak handle to edit `bias` and `detail_amount`.
+- Drag the red end handle to edit `end` and `end_offset`.
+- Editing any numeric widget redraws the graph immediately.
+- Double-click the graph to reset the curve controls to their defaults.
+
+The horizontal axis is normalized from 0% to 100%, so the graph is usable before queueing and remains independent of the workflow's actual step count. Graph state is derived from the node widgets and is preserved by normal ComfyUI workflow serialization.
 
 ### Detail Daemon Sampler
 
@@ -80,6 +94,7 @@ Parameters:
 
 ## Credits
 
+- Original ComfyUI implementation by Jonseed: https://github.com/Jonseed/ComfyUI-Detail-Daemon
 - Detail Daemon concept and schedule generation function from muerrilla: https://github.com/muerrilla/sd-webui-detail-daemon/
 - ComfyUI sampler implementation and schedule interpolation, as well as Lying Sigma Sampler, by https://github.com/blepping/
 - Multiply Sigmas node based on the one included here: https://github.com/Extraltodeus/sigmas_tools_and_the_golden_scheduler
