@@ -35,6 +35,10 @@ Combines the Detail Daemon sampler with a live, interactive schedule graph. Conn
 
 The horizontal axis is normalized from 0% to 100%, so the graph is usable before queueing and remains independent of the workflow's actual step count. Graph state is derived from the node widgets and is preserved by normal ComfyUI workflow serialization.
 
+<img width="625" height="861" alt="image" src="https://github.com/user-attachments/assets/45477d84-7815-4ae7-a6a3-5e050615190f" />
+
+
+
 ### Detail Daemon Sampler
 
 ![Screenshot 2024-10-29 124741](https://github.com/user-attachments/assets/c11bd716-1fa1-43b6-8d64-ab20642bceb5)
