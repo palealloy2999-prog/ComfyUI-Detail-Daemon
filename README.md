@@ -24,6 +24,8 @@ Note that Detail Daemon and Lying Sigma Sampler nodes work by default with custo
 
 ### Detail Daemon Sampler GUI
 
+<img width="625" height="861" alt="image" src="https://github.com/user-attachments/assets/45477d84-7815-4ae7-a6a3-5e050615190f" />
+
 Combines the Detail Daemon sampler with a live, interactive schedule graph. Connect both `sampler` and `sigmas`; the node outputs the wrapped sampler followed by the unchanged sigmas.
 
 - Drag the blue start handle to edit `start` and `start_offset`.
@@ -35,7 +37,7 @@ Combines the Detail Daemon sampler with a live, interactive schedule graph. Conn
 
 The horizontal axis is normalized from 0% to 100%, so the graph is usable before queueing and remains independent of the workflow's actual step count. Graph state is derived from the node widgets and is preserved by normal ComfyUI workflow serialization.
 
-<img width="625" height="861" alt="image" src="https://github.com/user-attachments/assets/45477d84-7815-4ae7-a6a3-5e050615190f" />
+
 
 
 
