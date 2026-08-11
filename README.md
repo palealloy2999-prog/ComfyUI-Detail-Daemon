@@ -24,7 +24,7 @@ Note that Detail Daemon and Lying Sigma Sampler nodes work by default with custo
 
 ### Detail Daemon Sampler GUI
 
-<img width="625" height="861" alt="image" src="https://github.com/user-attachments/assets/45477d84-7815-4ae7-a6a3-5e050615190f" />
+<img width="630" height="866" alt="image" src="https://github.com/user-attachments/assets/ce6feab8-9d96-4055-b6aa-5e203dd825f6" />
 
 Combines the Detail Daemon sampler with a live, interactive schedule graph. Connect both `sampler` and `sigmas`; the node outputs the wrapped sampler followed by the unchanged sigmas.
 
